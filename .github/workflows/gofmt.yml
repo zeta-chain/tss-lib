@@ -1,11 +1,15 @@
 name: Go-fmt
 on: push
+permissions:
+  contents: read
 jobs:
   gofmt:
     name: Go fmt project
     runs-on: ubuntu-latest
     steps:
       - name: check out
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e
+        with:
+          persist-credentials: false
       - name: go fmt project
-        uses: Jerome1337/gofmt-action@v1.0.2
+        uses: Jerome1337/gofmt-action@bdc9bfa310a06514bc033801ef200573d8e88f4e
